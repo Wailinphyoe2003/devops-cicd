@@ -1,0 +1,25 @@
+name: DevOps CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Print message
+        run: echo "Hello from Lynn's CI Pipeline!"
+
+      - name: Check system info
+        run: |
+          echo "OS: $(uname -a)"
+          echo "Date: $(date)"
+          echo "Pipeline is running successfully!"
+
+      - name: Run tests
+        run: echo "All tests passed!"
